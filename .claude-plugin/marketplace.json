@@ -12,7 +12,7 @@
       "name": "obsidian-todo-automator",
       "source": "./src",
       "description": "Daily, weekly, monthly and annual review cycles for your Obsidian tasks, with roll-over and a live dashboard.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": {
         "name": "Jai Kushwaha"
       },

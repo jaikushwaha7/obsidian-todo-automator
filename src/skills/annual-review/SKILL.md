@@ -14,6 +14,12 @@ metadata:
 
 Run at the end of December or start of January to do a full year retrospective and set intentions for the coming year.
 
+### Vault safety
+
+- Before the first read or write in a session, tell the user which vault folder you will use and get a yes. Ask again before touching any cloud-storage folder (Google Drive, OneDrive, iCloud Drive, Dropbox).
+- Write only the note this skill creates or updates, and leave every other note untouched.
+- Never move, rename or delete files in the vault.
+
 ### Step 1 — Locate monthly notes for the year
 
 Read all 12 monthly notes (`{{YYYY-MM}}-*.md`) for the target year. If some are missing, note the gaps and work with what's available.

@@ -15,7 +15,7 @@
 | **Real progress numbers** | Completion rates, best and weakest weeks and months, and a year-in-numbers table. |
 | **Built-in reflection** | Each cycle writes a structured retrospective (wins, lessons, what to carry forward). |
 | **Always-current dashboard** | Dashboard.md uses live queries, so it updates as you tick tasks off inside Obsidian. |
-| **Safe by design** | A hook asks before reading or writing your vault or cloud storage. |
+| **Safe by design** | Every skill asks before reading or writing your vault or cloud storage and never deletes notes; Claude Code users can add an optional automatic check. |
 | **Fits your vault** | Folder names are detected automatically; templates are easy to edit. |
 
 ## Install as a plugin
@@ -50,7 +50,7 @@ It reads your vault, rolls over incomplete tasks, injects recurring tasks for th
 | `monthly-review` skill | Aggregates weekly notes, writes a structured retrospective + next-month planning note |
 | `annual-review` skill | Full year stats, goal tracking table, next-year planning section |
 | `open-dashboard` skill | Generates a `Dashboard.md` inside your vault using live Tasks + Dataview query blocks |
-| Vault permission hook | PreToolUse hook that asks permission before reading or writing your vault or cloud storage |
+| Vault safety | Every skill asks before reading or writing your vault or cloud storage. An optional Claude Code hook in `extras/vault-guard/` adds an automatic check |
 | Morning scheduled task | Runs `daily-review` automatically at 8 AM every day |
 
 ---
@@ -63,11 +63,11 @@ This plugin was created entirely through conversation in Claude Cowork using the
 
 **2. Dashboard decision** — Rather than building an external HTML dashboard (which can't check off tasks), we chose an Obsidian-native `Dashboard.md` using live Tasks and Dataview query blocks. This keeps everything inside Obsidian and updates automatically.
 
-**3. Plugin structure** — Five skills, one hooks file, one reference doc. Each skill is a SKILL.md that Claude loads on demand when you say the trigger phrase.
+**3. Plugin structure** — Five skills and one reference doc. Each skill is a SKILL.md that Claude loads on demand when you say the trigger phrase.
 
 **4. Live test** — Connected the actual vault (`C:\Users\...\Obsidian Vault`), ran `daily-review`, and verified `29-05-2026.md` was created with the correct task structure and custom recurring tasks.
 
-**5. Permission hook** — Added a `PreToolUse` hook that intercepts Read/Write/Edit/Glob/Grep calls and asks for confirmation if the path is inside a vault or cloud storage folder.
+**5. Vault safety** — Each skill confirms the vault folder before its first read or write, asks again before touching cloud storage, and never moves, renames or deletes notes. Claude Code users can add the optional `extras/vault-guard/` hook for an automatic check.
 
 **6. Scheduled automation** — Set up a daily 8 AM scheduled task with a self-contained prompt that includes all vault path and formatting preferences.
 
@@ -153,9 +153,6 @@ obsidian-todo-automator/
 │   │   └── SKILL.md
 │   └── open-dashboard/
 │       └── SKILL.md
-├── hooks/
-│   ├── hooks.json                       ← registers the vault permission gate
-│   └── vault-guard.js                   ← asks before vault / cloud-storage access
 └── README.md
 ```
 
@@ -169,7 +166,7 @@ obsidian-todo-automator/
 
 **Change folder names** — Each skill auto-detects folder names, but you can hardcode them in the SKILL.md files if detection ever misses.
 
-**Change permission scope** — Edit the `CLOUD` list in `hooks/vault-guard.js` to add or remove cloud-storage folders. Vaults are detected automatically (any folder with a `.obsidian` directory above the file).
+**Change permission scope** — Edit the *Vault safety* section in each `SKILL.md`. For the optional Claude Code hook, edit the `CLOUD` list in `extras/vault-guard/vault-guard.js`.
 
 ---
 
@@ -196,11 +193,12 @@ The plugin is Obsidian-specific but the approach works for any local markdown-ba
 
 MIT
 
-## What changed in v0.2.0
+## What changed in v0.3.0
 
-- hooks/hooks.json: hook events moved under a "hooks" key. Before, the validator rejected the file and the plugin directory would refuse the plugin
-- Replaced the prompt hook with hooks/vault-guard.js. A prompt hook can only allow or block, so the old one blocked actions instead of asking, and it matched any path containing 'vault' or 'obsidian' (it blocked this build). The new hook detects a real vault (a .obsidian folder above the file) and asks you
-- Added LICENSE (MIT) and "license" in plugin.json, which the plugin directory requires. Change it if you prefer another license
-- Version 0.1.0 → 0.2.0. Skill files are unchanged
+- The plugin now contains only skills, as the Claude directory requires for publishers that aren't Verified: the hook was removed from src/
+- Vault safety moved into every skill: confirm the vault folder first, ask again before cloud storage, never move, rename or delete notes
+- The hook lives on as an optional Claude Code add-on in extras/vault-guard/ (fixed version: it asks, and only for real vaults and cloud-storage folders)
+- Outdated tool names in the skills updated; marketplace.json, license, icon, docs and dist/ package added
+- Version 0.1.0 → 0.3.0
 
 Full test results: [TEST_REPORT.md](TEST_REPORT.md) · Documentation page: [docs/documentation.html](docs/documentation.html)

@@ -15,9 +15,15 @@ metadata:
 
 Create or update `Dashboard.md` in the vault root. This file uses live Tasks and Dataview query blocks — no external tool needed.
 
+### Vault safety
+
+- Before the first read or write in a session, tell the user which vault folder you will use and get a yes. Ask again before touching any cloud-storage folder (Google Drive, OneDrive, iCloud Drive, Dropbox).
+- Write only the note this skill creates or updates, and leave every other note untouched.
+- Never move, rename or delete files in the vault.
+
 ### Step 1 — Confirm vault access
 
-Ensure the vault folder is connected. If not, request it via `mcp__cowork__request_cowork_directory`.
+Ensure the vault folder is connected. If not, request access to it.
 
 ### Step 2 — Detect folder names
 

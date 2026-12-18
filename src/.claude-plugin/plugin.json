@@ -1,6 +1,6 @@
 {
   "name": "obsidian-todo-automator",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Automates your Obsidian todo list with daily, weekly, monthly, and annual review cycles. Creates recurring tasks, rolls over unfinished items, and builds an interactive timeline dashboard.",
   "author": {
     "name": "Jai Kushwaha",

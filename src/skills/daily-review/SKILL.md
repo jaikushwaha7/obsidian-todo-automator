@@ -15,9 +15,15 @@ metadata:
 
 Run this skill at the start of each day to prepare the day's task list in Obsidian.
 
+### Vault safety
+
+- Before the first read or write in a session, tell the user which vault folder you will use and get a yes. Ask again before touching any cloud-storage folder (Google Drive, OneDrive, iCloud Drive, Dropbox).
+- Write only the note this skill creates or updates, and leave every other note untouched.
+- Never move, rename or delete files in the vault.
+
 ### Step 1 — Locate the vault
 
-Ask the user to select their Obsidian vault folder (using `mcp__cowork__request_cowork_directory`) if not already connected. The vault root is the folder containing the `.obsidian/` directory.
+Ask the user to select their Obsidian vault folder (request access to the folder) if not already connected. The vault root is the folder containing the `.obsidian/` directory.
 
 Identify the daily notes folder. Common locations:
 - `<vault>/Daily Notes/`

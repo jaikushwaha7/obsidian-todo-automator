@@ -1,8 +1,8 @@
 # Test report: Obsidian Todo Automator
 
-**Date:** 2026-12-18 · **Version:** 0.2.0 · **Claude Code:** 2.1.352
+**Date:** 2026-12-18 · **Version:** 0.3.0 · **Claude Code:** 2.1.352
 
-**Verdict:** Ready for the plugin directory · 36 passed · 0 to review · 0 failed
+**Verdict:** Ready for the plugin directory · 38 passed · 0 to review · 0 failed
 
 All checks run automatically against this repository. The install test adds this repository as a Claude Code marketplace and installs from it, in an isolated configuration; the package tests unzip `dist/` and load exactly what you download.
 
@@ -12,7 +12,9 @@ All checks run automatically against this repository. The install test adds this
 | Validator | Plugin passes `--strict` (warnings count as errors) | ✅ Pass | passed |
 | Validator | Repository marketplace.json passes `--strict` | ✅ Pass | passed |
 | Validator | README has the one-step Claude Code install line | ✅ Pass | present |
-| Manifest | plugin.json: name, version, description, author, license, homepage, repository | ✅ Pass | obsidian-todo-automator 0.2.0 · MIT |
+| Directory | Plugin folder holds only instructions, text and images (no scripts, programs or other restricted files) | ✅ Pass | 10 files: .md, .json, LICENSE, .png |
+| Directory | No hooks, MCP/LSP servers, monitors, settings or inline shell (Verified-only features) | ✅ Pass | none |
+| Manifest | plugin.json: name, version, description, author, license, homepage, repository | ✅ Pass | obsidian-todo-automator 0.3.0 · MIT |
 | Manifest | marketplace.json lists the plugin with the same version | ✅ Pass | source ./src |
 | Skills | `annual-review`: skill-creator validator (frontmatter, name, description) | ✅ Pass | Skill is valid! |
 | Skills | `annual-review`: every bundled file it names exists | ✅ Pass | none named |
@@ -25,18 +27,18 @@ All checks run automatically against this repository. The install test adds this
 | Skills | `weekly-review`: skill-creator validator (frontmatter, name, description) | ✅ Pass | Skill is valid! |
 | Skills | `weekly-review`: every bundled file it names exists | ✅ Pass | none named |
 | Install | Claude Code: `marketplace add` this repo, then `plugin install` succeeds and every skill loads | ✅ Pass | 5 skill(s), always-on cost ~562 tok |
-| Install | Hook registered after install | ✅ Pass | PreToolUse → vault-guard.js |
-| Package | `dist/obsidian-todo-automator.plugin` opens, every CRC checks | ✅ Pass | 12 files, 55 KB |
+| Install | No hooks or servers loaded (instructions only) | ✅ Pass | Hooks (0), MCP servers (0) |
+| Package | `dist/obsidian-todo-automator.plugin` opens, every CRC checks | ✅ Pass | 10 files, 54 KB |
 | Package | Package matches the repository's plugin files byte for byte | ✅ Pass | identical (SHA-256) |
 | Package | The downloaded package loads in Claude Code | ✅ Pass | 5 skill(s) |
 | Package | The downloaded package passes the directory profile | ✅ Pass | passed |
-| Behaviour | Hook: Read inside a vault → asks | ✅ Pass | as expected |
-| Behaviour | Hook: Write inside a vault → asks | ✅ Pass | as expected |
-| Behaviour | Hook: Glob from a vault folder → asks | ✅ Pass | as expected |
-| Behaviour | Hook: OneDrive file → asks | ✅ Pass | as expected |
-| Behaviour | Hook: File named vault-guard.js outside a vault → no prompt | ✅ Pass | as expected |
-| Behaviour | Hook: Folder named obsidian-… that isn't a vault → no prompt | ✅ Pass | as expected |
-| Behaviour | Hook: Malformed input → never blocks | ✅ Pass | as expected |
+| Behaviour | Optional extras/ hook: Read inside a vault → asks | ✅ Pass | as expected |
+| Behaviour | Optional extras/ hook: Write inside a vault → asks | ✅ Pass | as expected |
+| Behaviour | Optional extras/ hook: Glob from a vault folder → asks | ✅ Pass | as expected |
+| Behaviour | Optional extras/ hook: OneDrive file → asks | ✅ Pass | as expected |
+| Behaviour | Optional extras/ hook: File named vault-guard.js outside a vault → no prompt | ✅ Pass | as expected |
+| Behaviour | Optional extras/ hook: Folder named obsidian-… that isn't a vault → no prompt | ✅ Pass | as expected |
+| Behaviour | Optional extras/ hook: Malformed input → never blocks | ✅ Pass | as expected |
 | Privacy | No personal data in any published file (salary, contact details, personal stats, private paths, employer history) | ✅ Pass | clean |
 | Privacy | No personal data inside `obsidian-todo-automator.plugin` | ✅ Pass | clean |
 | Assets | assets/icon.png is a 512×512 PNG (icon.svg alongside) | ✅ Pass | 512×512 |
