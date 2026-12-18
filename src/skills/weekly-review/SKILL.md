@@ -14,6 +14,12 @@ metadata:
 
 Run at the start or end of each week to get a structured weekly overview and prepare the coming week.
 
+### Vault safety
+
+- Before the first read or write in a session, tell the user which vault folder you will use and get a yes. Ask again before touching any cloud-storage folder (Google Drive, OneDrive, iCloud Drive, Dropbox).
+- Write only the note this skill creates or updates, and leave every other note untouched.
+- Never move, rename or delete files in the vault.
+
 ### Step 1 — Locate the vault & weekly notes folder
 
 If the vault is not yet connected, ask the user to share the folder. Identify the weekly notes folder:
