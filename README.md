@@ -1,8 +1,37 @@
+<p align="center"><img src="assets/icon.png" width="128" alt="Obsidian Todo Automator icon"></p>
+
 # Obsidian Todo Automator — Claude Cowork Plugin
 
 > Automate your Obsidian task workflow across daily, weekly, monthly, and annual cadences — built as a Claude Cowork plugin using the Claude Agent SDK.
 
 ---
+
+## Benefits
+
+| Benefit | Why it matters |
+|---|---|
+| **Nothing falls through the cracks** | Unfinished tasks are rolled forward automatically with updated due dates. |
+| **Routines without effort** | Recurring daily, weekly, monthly and annual tasks are inserted in Tasks plugin syntax (🔁 📅 ⏫). |
+| **Real progress numbers** | Completion rates, best and weakest weeks and months, and a year-in-numbers table. |
+| **Built-in reflection** | Each cycle writes a structured retrospective (wins, lessons, what to carry forward). |
+| **Always-current dashboard** | Dashboard.md uses live queries, so it updates as you tick tasks off inside Obsidian. |
+| **Safe by design** | A hook asks before reading or writing your vault or cloud storage. |
+| **Fits your vault** | Folder names are detected automatically; templates are easy to edit. |
+
+## Install as a plugin
+
+### Claude (claude.ai and desktop app)
+1. Download [`obsidian-todo-automator.plugin`](https://github.com/jaikushwaha7/obsidian-todo-automator/raw/main/dist/obsidian-todo-automator.plugin).
+2. Open **claude.ai/plugins**, select **Add › Upload plugin**, and choose the file.
+3. Turn it on. Use it from **+ › Plugins**, the `/` menu, or just ask in plain language.
+
+On Team and Enterprise plans, uploading depends on your organization's settings; an owner can make it available to everyone under **Organization settings › Library**.
+
+### Claude Code
+```
+/plugin install obsidian-todo-automator --marketplace jaikushwaha7/obsidian-todo-automator
+```
+On older versions: `/plugin marketplace add jaikushwaha7/obsidian-todo-automator`, then `/plugin install obsidian-todo-automator@obsidian-todo-automator`.
 
 ## What this is
 
@@ -125,7 +154,8 @@ obsidian-todo-automator/
 │   └── open-dashboard/
 │       └── SKILL.md
 ├── hooks/
-│   └── hooks.json                       ← vault permission gate
+│   ├── hooks.json                       ← registers the vault permission gate
+│   └── vault-guard.js                   ← asks before vault / cloud-storage access
 └── README.md
 ```
 
@@ -139,7 +169,7 @@ obsidian-todo-automator/
 
 **Change folder names** — Each skill auto-detects folder names, but you can hardcode them in the SKILL.md files if detection ever misses.
 
-**Change permission scope** — Edit `hooks/hooks.json` to add or remove path patterns that trigger the permission prompt.
+**Change permission scope** — Edit the `CLOUD` list in `hooks/vault-guard.js` to add or remove cloud-storage folders. Vaults are detected automatically (any folder with a `.obsidian` directory above the file).
 
 ---
 
@@ -165,3 +195,12 @@ The plugin is Obsidian-specific but the approach works for any local markdown-ba
 ## Licence
 
 MIT
+
+## What changed in v0.2.0
+
+- hooks/hooks.json: hook events moved under a "hooks" key. Before, the validator rejected the file and the plugin directory would refuse the plugin
+- Replaced the prompt hook with hooks/vault-guard.js. A prompt hook can only allow or block, so the old one blocked actions instead of asking, and it matched any path containing 'vault' or 'obsidian' (it blocked this build). The new hook detects a real vault (a .obsidian folder above the file) and asks you
+- Added LICENSE (MIT) and "license" in plugin.json, which the plugin directory requires. Change it if you prefer another license
+- Version 0.1.0 → 0.2.0. Skill files are unchanged
+
+Full test results: [TEST_REPORT.md](TEST_REPORT.md) · Documentation page: [docs/documentation.html](docs/documentation.html)

@@ -1,0 +1,30 @@
+{
+  "name": "obsidian-todo-automator",
+  "owner": {
+    "name": "Jai Kushwaha",
+    "url": "https://github.com/jaikushwaha7"
+  },
+  "metadata": {
+    "description": "Daily, weekly, monthly and annual review cycles for your Obsidian tasks, with roll-over and a live dashboard."
+  },
+  "plugins": [
+    {
+      "name": "obsidian-todo-automator",
+      "source": "./src",
+      "description": "Daily, weekly, monthly and annual review cycles for your Obsidian tasks, with roll-over and a live dashboard.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Jai Kushwaha"
+      },
+      "license": "MIT",
+      "keywords": [
+        "obsidian",
+        "tasks",
+        "productivity",
+        "todo",
+        "review"
+      ],
+      "homepage": "https://github.com/jaikushwaha7/obsidian-todo-automator"
+    }
+  ]
+}
